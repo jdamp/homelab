@@ -58,6 +58,12 @@ spec:
             requests:
               memory: "256Mi"
               cpu: "100m"
+          startupProbe:
+            httpGet:
+              path: /misc/ping
+              port: 80
+            periodSeconds: 10
+            failureThreshold: 60
           livenessProbe:
             httpGet:
               path: /misc/ping
