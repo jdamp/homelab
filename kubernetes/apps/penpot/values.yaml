@@ -46,6 +46,8 @@ frontend:
       value: Authentik
 
 backend:
+  updateStrategy:
+    type: Recreate
   extraEnvs:
     # Keep capacity available for the other apps on postgres-shared.
     - name: PENPOT_DATABASE_MIN_POOL_SIZE

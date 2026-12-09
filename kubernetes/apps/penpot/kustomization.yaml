@@ -5,7 +5,7 @@ namespace: penpot
 helmCharts:
   - name: penpot
     repo: https://helm.penpot.app
-    version: 1.11.4
+    version: 1.16.0
     releaseName: penpot
     namespace: penpot
     valuesFile: values.yaml
@@ -24,3 +24,16 @@ patches:
         name: penpot-test-connection
         namespace: penpot
       $patch: delete
+
+  # Clear the live RollingUpdate settings when switching the migration writer to Recreate.
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: penpot-backend
+    patch: |-
+      - op: add
+        path: /spec/strategy
+        value:
+          type: Recreate
+          rollingUpdate: null
