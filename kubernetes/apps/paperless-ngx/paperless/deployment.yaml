@@ -105,12 +105,18 @@ spec:
             httpGet:
               path: /
               port: 8000
+              httpHeaders:
+                - name: Host
+                  value: akten.mauzlab.de
             initialDelaySeconds: 60
             periodSeconds: 30
           readinessProbe:
             httpGet:
               path: /
               port: 8000
+              httpHeaders:
+                - name: Host
+                  value: akten.mauzlab.de
             initialDelaySeconds: 30
             periodSeconds: 10
       volumes:
