@@ -7,10 +7,10 @@ victoria-metrics-k8s-stack:
   grafana:
     enabled: true
     image:
-      tag: 13.2.4-distroless
+      tag: 13.3.3-distroless
     sidecar:
       image:
-        tag: 2.14.1
+        tag: 2.14.3
     envFromSecret: grafana-oauth-secret
     grafana.ini:
       server:
@@ -45,7 +45,7 @@ victoria-metrics-k8s-stack:
     enabled: true
     spec:
       image:
-        tag: v1.154.1
+        tag: v1.157.0
       retentionPeriod: "30d"
       resources:
         limits:
@@ -61,15 +61,25 @@ victoria-metrics-k8s-stack:
     enabled: true
     spec:
       image:
-        tag: v0.34.1
+        tag: v0.35.1
       replicaCount: 1
 
   # Apply component updates without changing the stack's alert rule defaults.
   vmagent:
     spec:
       image:
-        tag: v1.154.1
+        tag: v1.157.0
   vmalert:
     spec:
       image:
-        tag: v1.154.1
+        tag: v1.157.0
+
+  prometheus-node-exporter:
+    image:
+      tag: v1.13.1
+
+  # Preserve kubelet resource scraping across the chart update.
+  kubelet:
+    vmScrapes:
+      resources:
+        enabled: true
