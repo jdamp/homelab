@@ -6,7 +6,7 @@ namespace: kaneo
 helmCharts:
   - name: kaneo
     repo: oci://ghcr.io/usekaneo/charts
-    version: 2.46.2
+    version: 2.50.0
     releaseName: kaneo
     namespace: kaneo
     valuesFile: kaneo-values.yaml
