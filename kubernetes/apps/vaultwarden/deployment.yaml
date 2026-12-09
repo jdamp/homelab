@@ -21,7 +21,7 @@ spec:
       restartPolicy: Always
       containers:
       - name: vaultwarden
-        image: vaultwarden/server:1.37.4-alpine
+        image: vaultwarden/server:1.37.5-alpine
         imagePullPolicy: IfNotPresent
         env:
         - name: DOMAIN
