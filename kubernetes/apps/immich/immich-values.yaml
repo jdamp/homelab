@@ -8,7 +8,7 @@ controllers:
       main:
         image:
           # Immich app version is pinned here because the Helm chart version can lag behind app releases.
-          tag: v3.3.5
+          tag: v3.4.2
 
 immich:
   metrics:
@@ -32,6 +32,10 @@ valkey:
     main:
       containers:
         main:
+          image:
+            repository: docker.io/valkey/valkey
+            tag: 9.2.2-alpine
+            digest: sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
           resources:
             requests:
               cpu: 50m
