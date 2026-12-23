@@ -7,7 +7,7 @@ victoria-metrics-k8s-stack:
   grafana:
     enabled: true
     image:
-      tag: 13.3.3-distroless
+      tag: 13.3.4-distroless
     sidecar:
       image:
         tag: 2.14.3
